@@ -1,0 +1,39 @@
+# Python
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.cache/
+
+# IDE/Editor
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Large artifacts (models, data)
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.model
+models/
+data/
+
+# Node/Web (if any)
+node_modules/
+dist/
+build/
+
+# Flask/Runtime
+*.db
+.python-version

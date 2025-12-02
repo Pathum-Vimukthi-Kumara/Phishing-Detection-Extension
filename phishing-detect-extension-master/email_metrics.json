@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.951703783203649,
+  "f1": 0.9400000000000001,
+  "roc_auc": 0.9879641121811422,
+  "label_mapping": {
+    "Safe Email": 0,
+    "Phishing Email": 1
+  },
+  "text_column": "Email Text",
+  "label_column": "Email Type"
+}

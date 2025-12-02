@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>PhishGuard - Warning</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: #fff;
+        }
+        .warning-container {
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .warning-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #dc3545;
+        }
+        .warning-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .warning-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        .url {
+            word-break: break-all;
+            font-family: monospace;
+            background: #e9ecef;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        .reasons {
+            margin: 1rem 0;
+        }
+        .proceed-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            transition: background-color 0.2s;
+        }
+        .back-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+        .proceed-btn:hover {
+            background-color: #c82333;
+        }
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-container">
+        <div class="warning-header">
+            <div class="warning-icon">⚠️</div>
+            <h1>Suspicious link blocked</h1>
+        </div>
+        
+        <p>PhishGuard has detected that this website may be attempting to steal your information.</p>
+        
+        <div class="warning-details">
+            <div>Blocked URL:</div>
+            <div class="url" id="blockedUrl"></div>
+            
+            <div class="reasons">
+                <div>Reasons for blocking:</div>
+                <ul id="reasonsList"></ul>
+            </div>
+            
+            <div>Risk score: <span id="riskScore"></span></div>
+        </div>
+
+        <p><strong>Warning:</strong> Proceeding to this site may put your personal information at risk.</p>
+        
+        <div class="button-container">
+            <button class="proceed-btn" id="proceedBtn">I understand, proceed anyway</button>
+            <button class="back-btn" id="backBtn">Go back to safety</button>
+        </div>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const url = params.get('u');
+        const score = params.get('p');
+        const reasons = params.get('r').split(',');
+
+        // Update page content
+        document.getElementById('blockedUrl').textContent = url;
+        document.getElementById('riskScore').textContent = `${(parseFloat(score) * 100).toFixed(1)}%`;
+        
+        const reasonsList = document.getElementById('reasonsList');
+        reasons.forEach(reason => {
+            if (reason) {  // Only add non-empty reasons
+                const li = document.createElement('li');
+                li.textContent = reason;
+                reasonsList.appendChild(li);
+            }
+        });
+
+        // Handle button clicks
+        document.getElementById('proceedBtn').addEventListener('click', () => {
+            document.getElementById('proceedBtn').disabled = true;
+            document.getElementById('proceedBtn').textContent = 'Proceeding...';
+            
+            // Send message to background script to proceed
+            chrome.runtime.sendMessage({ 
+                type: 'proceedToSite',
+                url: url
+            }, response => {
+                if (response.status !== 'proceeding') {
+                    // Re-enable button if there was an error
+                    document.getElementById('proceedBtn').disabled = false;
+                    document.getElementById('proceedBtn').textContent = 'I understand, proceed anyway';
+                }
+            });
+        });
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            window.history.back();
+        });
+    </script>
+</body>
+</html>

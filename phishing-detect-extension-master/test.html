@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard Test Page</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        .link-container {
+            margin: 15px 0;
+        }
+        .link-example {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>PhishGuard Extension Test Page</h1>
+    <p class="description">
+        This page contains various test links to demonstrate the PhishGuard extension's functionality.
+        Hover over the links to see the warning tooltips, and click them to see the blocking page.
+    </p>
+
+    <div class="test-section">
+        <h2>Safe Links Examples</h2>
+        <div class="link-container">
+            <div class="link-example">
+                <a href="https://www.google.com">Google - Safe Link</a>
+            </div>
+            <div class="link-example">
+                <a href="https://www.microsoft.com">Microsoft - Safe Link</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Links (Should Trigger Warnings)</h2>
+        <div class="link-container">
+            <div class="link-example">
+                <a href="http://test-phishing-site.example.com">Suspicious URL with unusual domain</a>
+            </div>
+            <div class="link-example">
+                <a href="http://192.168.1.1/login.php">IP Address URL (suspicious)</a>
+            </div>
+            <div class="link-example">
+                <a href="http://facebook-security-login.example.com">Brand impersonation example</a>
+            </div>
+            <div class="link-example">
+                <a href="http://shortened.url/x1y2z3">Shortened URL example</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Complex Examples</h2>
+        <div class="link-container">
+            <div class="link-example">
+                <a href="http://secure.bank-login.example.com/verify@user.php">URL with @ symbol (highly suspicious)</a>
+            </div>
+            <div class="link-example">
+                <a href="http://login.example.com:8080/redirect//malicious.php">Double slash redirect example</a>
+            </div>
+            <div class="link-example">
+                <a href="http://bank-secure-login-verify-account.example.com">Long subdomain example</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Make sure the Python server (serve_models.py) is running</li>
+            <li>Hover over the links above to see warning tooltips</li>
+            <li>Click on suspicious links to see the blocking page</li>
+            <li>Check the extension popup to see updated statistics</li>
+        </ol>
+    </div>
+</body>
+</html>

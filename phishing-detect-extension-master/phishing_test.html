@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishGuard Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .test-section {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .test-link {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>PhishGuard Extension Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Safe Links (Should Not Trigger Warnings)</h2>
+        <a href="https://www.google.com" class="test-link">Google - Safe Link</a>
+        <a href="https://www.microsoft.com" class="test-link">Microsoft - Safe Link</a>
+        <a href="https://www.github.com" class="test-link">GitHub - Safe Link</a>
+    </div>
+
+    <div class="test-section">
+        <h2>Suspicious Links (Should Trigger Warnings)</h2>
+        <a href="http://192.168.1.1/login.php" class="test-link">IP Address URL (Should trigger warning)</a>
+        <a href="http://login-account-verify-paypal.example.com" class="test-link">Long Subdomain (Should trigger warning)</a>
+        <a href="http://bank@login.example.com" class="test-link">URL with @ Symbol (Should trigger warning)</a>
+        <a href="http://secure.bank.com:8080//redirect.php" class="test-link">Double Slash Redirect (Should trigger warning)</a>
+    </div>
+
+    <div class="test-section">
+        <h2>How to Test:</h2>
+        <ol>
+            <li>Make sure you see the PhishGuard icon in your browser toolbar</li>
+            <li>Hover over the links above - suspicious ones should show warning tooltips</li>
+            <li>Try clicking suspicious links - you should see a warning page</li>
+            <li>Click the PhishGuard icon to see detected threats</li>
+            <li>Check that the counter in the popup increases when you test links</li>
+        </ol>
+    </div>
+</body>
+</html>

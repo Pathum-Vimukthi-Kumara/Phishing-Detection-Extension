@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suspicious Links Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .category {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f8f8;
+        }
+        .link-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+        .description {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        h2 {
+            color: #d32f2f;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Suspicious Links for Testing PhishGuard</h1>
+    
+    <div class="category">
+        <h2>1. IP Address URLs</h2>
+        <div class="link-item">
+            <a href="http://192.168.1.1/login/verify.php">Direct IP Login Page</a>
+            <div class="description">Uses raw IP instead of domain name - common in phishing</div>
+        </div>
+        <div class="link-item">
+            <a href="http://103.0.123.45/account/security/">IP Security Check</a>
+            <div class="description">Another IP-based URL masquerading as security page</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>2. Long/Suspicious Domain Names</h2>
+        <div class="link-item">
+            <a href="http://security-account-verify-paypal-login-secure.example.com">PayPal Security Verification</a>
+            <div class="description">Extremely long domain with multiple keywords</div>
+        </div>
+        <div class="link-item">
+            <a href="http://facebook-security-login-verify-account-check.example.com">Facebook Security Check</a>
+            <div class="description">Long domain name trying to look legitimate</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>3. URLs with Special Characters</h2>
+        <div class="link-item">
+            <a href="http://login@bank-secure.example.com">Bank Login</a>
+            <div class="description">Contains @ symbol - often used in phishing</div>
+        </div>
+        <div class="link-item">
+            <a href="http://secure.bank.com//redirect.php">Online Banking</a>
+            <div class="description">Contains double slash - suspicious redirect</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>4. Unusual Ports and Protocols</h2>
+        <div class="link-item">
+            <a href="http://banking.example.com:8080/login">Alternative Port Banking</a>
+            <div class="description">Uses non-standard port number</div>
+        </div>
+        <div class="link-item">
+            <a href="http://secure-https-banking.example.com">Fake HTTPS</a>
+            <div class="description">Contains HTTPS in domain name but uses HTTP</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>5. URL Shorteners</h2>
+        <div class="link-item">
+            <a href="http://bit.ly/3xR5mK">Shortened Link 1</a>
+            <div class="description">Uses URL shortener to hide real destination</div>
+        </div>
+        <div class="link-item">
+            <a href="http://tinyurl.com/y7x9v2z">Shortened Link 2</a>
+            <div class="description">Another shortened URL - commonly used in phishing</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>6. Combined Red Flags</h2>
+        <div class="link-item">
+            <a href="http://192.168.1.1:8080/security@login//verify-account.php">Maximum Suspicious Link</a>
+            <div class="description">Combines IP address, unusual port, @ symbol, and double slash</div>
+        </div>
+        <div class="link-item">
+            <a href="http://secure-https-paypal-login.example.com:8989/@user/verify">Combined Suspicious Elements</a>
+            <div class="description">Has suspicious domain, port, and special characters</div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2>How to Test These Links</h2>
+        <ol>
+            <li>Make sure the Python server (serve_models.py) is running</li>
+            <li>Hover over links to see warning tooltips</li>
+            <li>Click links to see the warning page</li>
+            <li>Check the PhishGuard popup to see threat statistics</li>
+            <li>All of these links should trigger warnings</li>
+        </ol>
+    </div>
+</body>
+</html>
