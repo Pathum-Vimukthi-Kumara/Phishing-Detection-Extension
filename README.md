@@ -1,4 +1,4 @@
-# PhishGuard — Browser Phishing Detection Extension
+# PhishGuard - Browser Phishing Detection Extension
 
 PhishGuard is a Chrome extension that detects suspicious URLs and phishing content on web pages and emails. It uses a local Flask API to classify links and text, blocking dangerous pages and warning users before they interact.
 
