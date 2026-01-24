@@ -1,4 +1,4 @@
-from serve_models import app
+from server.serve_models import app
 
 if __name__ == "__main__":
     import os

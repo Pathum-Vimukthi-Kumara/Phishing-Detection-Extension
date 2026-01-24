@@ -29,7 +29,7 @@ function handlePotentialPhishing(url, tabId, score, reasons) {
     r: reasons.join(',')
   });
 
-  const warn = chrome.runtime.getURL("blocked.html") + "?" + params.toString();
+  const warn = chrome.runtime.getURL("extension/blocked.html") + "?" + params.toString();
   
   // Update the tab to show our warning page
   chrome.tabs.update(tabId, { url: warn });
@@ -39,7 +39,7 @@ function handlePotentialPhishing(url, tabId, score, reasons) {
     if (data.settings.showNotifications) {
       chrome.notifications.create({
         type: 'basic',
-        iconUrl: 'icon128.png',
+        iconUrl: 'icons/icon128.png',
         title: 'PhishGuard Warning',
         message: 'Blocked access to suspicious site: ' + url
       });
@@ -86,7 +86,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // Listen for navigation errors
 chrome.webNavigation.onErrorOccurred.addListener((details) => {
   // If there's a navigation error, check if it's our warning page
-  if (details.url.startsWith(chrome.runtime.getURL("blocked.html"))) {
+  if (details.url.startsWith(chrome.runtime.getURL("extension/blocked.html"))) {
     return; // Don't interfere with our own warning page
   }
   
@@ -142,13 +142,6 @@ chrome.webNavigation.onCommitted.addListener(async (details) => {
             }
           });
         }
-
-        // Construct warning URL with detailed information
-        const params = new URLSearchParams({
-          u: details.url,
-          p: data.score.toFixed(3),
-          r: reasons.join(',')
-        });
 
         handlePotentialPhishing(details.url, details.tabId, data.score, reasons);
       }

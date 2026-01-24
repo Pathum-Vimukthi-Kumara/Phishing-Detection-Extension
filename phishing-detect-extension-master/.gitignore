@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv311/
 .env/
 __pycache__/
 *.pyc
@@ -37,5 +38,3 @@ build/
 # Flask/Runtime
 *.db
 .python-version
-
-.env

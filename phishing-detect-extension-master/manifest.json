@@ -13,11 +13,11 @@
     "<all_urls>"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "extension/background.js"
   },
   "action": {
     "default_title": "PhishGuard",
-    "default_popup": "popup.html",
+    "default_popup": "extension/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -31,12 +31,17 @@
   },
   "content_scripts": [{
     "matches": ["<all_urls>"],
-    "css": ["styles.css"],
-    "js": ["content.js"],
+    "css": ["extension/styles.css"],
+    "js": ["extension/content.js"],
     "run_at": "document_end"
   }],
   "web_accessible_resources": [{
-    "resources": ["blocked.html"],
+    "resources": [
+      "extension/blocked.html",
+      "extension/suspicious_links.html",
+      "extension/phishing_test.html",
+      "extension/test.html"
+    ],
     "matches": ["<all_urls>"]
   }]
 }
